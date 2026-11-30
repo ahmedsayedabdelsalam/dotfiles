@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: toggl start "<description>" [project_id] | stop | current | projects | total <JIRA-ID>
+# Usage: toggl start "<description>" [project_id] | stop | rename "<description>" | current | projects | total <JIRA-ID>
 set -euo pipefail
 
 : "${TOGGL_API_TOKEN:?TOGGL_API_TOKEN is not set}"
@@ -28,6 +28,13 @@ case "${1:-}" in
   current)
     call "$API/me/time_entries/current" | jq '.'
     ;;
+  rename)
+    desc="${2:?description required}"
+    cur=$(call "$API/me/time_entries/current")
+    if [ "$cur" = "null" ]; then echo "no running entry"; exit 1; fi
+    id=$(jq -r '.id' <<<"$cur"); w=$(jq -r '.workspace_id' <<<"$cur")
+    call -X PUT "$API/workspaces/$w/time_entries/$id" -d "$(jq -n --arg d "$desc" '{description:$d}')" | jq '{id, description, project_id, start}'
+    ;;
   projects)
     call "$API/me/projects" | jq -r '.[] | "\(.id)\t\(.name)"'
     ;;
@@ -42,6 +49,6 @@ case "${1:-}" in
          total_seconds: (map(.seconds)|add // 0), total_hours: ((map(.seconds)|add // 0)/3600*100|round/100)}'
     ;;
   *)
-    echo "usage: toggl start \"<description>\" [project_id] | stop | current | projects | total <JIRA-ID>" >&2; exit 1
+    echo "usage: toggl start \"<description>\" [project_id] | stop | rename \"<description>\" | current | projects | total <JIRA-ID>" >&2; exit 1
     ;;
 esac
