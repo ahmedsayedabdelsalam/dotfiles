@@ -163,7 +163,7 @@ frame = "none"
 format = "png"
 controls = "auto"
 shadow = false
-font_family = "Firca Code"
+font_family = "Fira Code"
 
 [spotlight]
 enabled = false
