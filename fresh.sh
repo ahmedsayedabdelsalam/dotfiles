@@ -187,3 +187,7 @@ gh extension install dlvhdr/gh-dash
 # TUIOS
 rm -rf $HOME/.config/tuios
 ln -s $DOTFILES/tuios $HOME/.config/tuios
+
+# Vorssaint (settings.plist is imported from within the app)
+rm -rf $HOME/.config/vorssaint
+ln -s $DOTFILES/vorssaint $HOME/.config/vorssaint
