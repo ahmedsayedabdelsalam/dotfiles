@@ -204,7 +204,7 @@ on-mode-changed = []
 
     alt-shift-f = 'fullscreen'
     ctrl-b = 'exec-and-forget open -a "/Applications/Brave Browser.app"'
-    ctrl-t = 'exec-and-forget open -a /Applications/Ghostty.app'
+    ctrl-t = 'exec-and-forget open -a /Applications/Rex.app'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
@@ -236,6 +236,9 @@ on-mode-changed = []
 
 [[on-window-detected]]
     if.app-id = 'com.mitchellh.ghostty'
+    run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+    if.app-id = 'com.superlogical.rex'
     run = 'move-node-to-workspace 3'
 [[on-window-detected]]
     if.app-id = 'com.github.wez.wezterm'
