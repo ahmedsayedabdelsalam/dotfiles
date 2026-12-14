@@ -1,0 +1,106 @@
+-- Rex config: tuios / tmux muscle memory (prefix ctrl+a).
+-- The old zellij/kitty/iTerm migration is kept, unloaded, in legacy-init.lua.
+-- Symlinked to ~/.config/rex by fresh.sh. Reload: `rex config reload`.
+
+------------------------------------------------------------------
+-- Helpers
+------------------------------------------------------------------
+-- ctrl+h/j/k/l move between panes, but pass through to nvim/vim so
+-- vim-tmux-navigator style splits keep working (tuios nvim_navigation).
+local passthrough = { nvim = true, vim = true, vi = true, vimdiff = true }
+
+rex.action{
+  name  = "nav",
+  title = "Focus pane (nvim aware)",
+  args  = { direction = "string", key = "string" },
+  run   = function(ctx, args)
+    local p = rex.block.call("com.superlogical.terminal", "process", {})
+    local fg = p and p.foreground and p.foreground.name or ""
+    if passthrough[fg] then
+      rex.client.queue("pane.send_key", { key = args.key })
+    else
+      rex.client.queue("pane.focus", { direction = args.direction })
+    end
+  end,
+}
+
+------------------------------------------------------------------
+-- Ghostty
+------------------------------------------------------------------
+-- shift+enter inserts a newline in Claude Code (ghostty: text:\x1b\r)
+rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
+
+------------------------------------------------------------------
+-- Prefix: ctrl+a (tuios leader, tmux prefix)
+------------------------------------------------------------------
+rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })  -- literal ctrl+a
+rex.bind("ctrl+a>r", "client.config.reload")                   -- tmux: reload
+
+-- panes (tuios "windows")
+rex.bind("ctrl+a>c", "pane.split.auto")                         -- new pane
+rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" }) -- |
+rex.bind("ctrl+a>\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+a>-", "pane.split", { direction = "down" })
+rex.bind("ctrl+a>x", "pane.close")
+rex.bind("ctrl+a>z", "pane.zoom")
+rex.bind("ctrl+a>m", "pane.zoom")
+rex.bind("ctrl+a>=", "pane.balance")
+rex.bind("ctrl+a>n", "pane.focus_next")
+rex.bind("ctrl+a>p", "pane.focus_previous")
+rex.bind("ctrl+a>tab", "pane.focus_next")
+rex.bind("ctrl+a>shift+tab", "pane.focus_previous")
+rex.bind("ctrl+a>left", "pane.focus", { direction = "left" })
+rex.bind("ctrl+a>right", "pane.focus", { direction = "right" })
+rex.bind("ctrl+a>up", "pane.focus", { direction = "up" })
+rex.bind("ctrl+a>down", "pane.focus", { direction = "down" })
+rex.bind("ctrl+a>f", "pane.new_floating")                       -- tmux floax
+rex.bind("ctrl+a>[", "pane.copy_mode.enter")
+rex.bind("ctrl+a>/", "pane.go_to")
+rex.bind("ctrl+a>shift+o", "pane.go_to")                        -- tmux: sesh picker
+rex.bind("ctrl+a>ctrl+o", "pane.go_to_directory")               -- tuios: open a project
+rex.bind("ctrl+a>shift+p", "client.palette.toggle")
+
+-- tabs (tmux windows) and sessions
+for i = 1, 9 do
+  rex.bind("ctrl+a>" .. i, "client.tab.goto", { index = i })
+end
+rex.bind("ctrl+a>,", "client.tab.rename")
+rex.bind("ctrl+a>shift+s", "session.switch")
+rex.bind("ctrl+a>shift+9", "session.previous")                  -- (
+rex.bind("ctrl+a>shift+0", "session.next")                      -- )
+rex.bind("ctrl+a>shift+l", "session.previous")
+rex.bind("ctrl+a>shift+x", "session.close")
+rex.bind("ctrl+a>g", "client.quick_terminal.toggle")           -- tuios scratch
+
+-- ctrl+h/j/k/l focus panes (nvim aware)
+rex.bind("ctrl+h", "nav", { direction = "left",  key = "ctrl+h" })
+rex.bind("ctrl+j", "nav", { direction = "down",  key = "ctrl+j" })
+rex.bind("ctrl+k", "nav", { direction = "up",    key = "ctrl+k" })
+rex.bind("ctrl+l", "nav", { direction = "right", key = "ctrl+l" })
+
+-- resize: ctrl+a then h/j/k/l, repeatable (tmux bind -r)
+rex.mode("repeat", { exclusive = true })
+rex.bind("ctrl+a>ctrl+r", "client.mode.enter", { name = "repeat" })
+rex.bind("repeat/enter", "client.mode.exit")
+rex.bind("repeat/escape", "client.mode.exit")
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("ctrl+a>" .. key, "pane.resize", { amount = 5, direction = dir })
+  rex.bind("repeat/" .. key, "pane.resize", { amount = 5, direction = dir })
+end
+rex.bind("repeat/m", "pane.zoom")
+
+------------------------------------------------------------------
+-- kitty / iTerm2 leftovers
+------------------------------------------------------------------
+rex.bind("cmd+9", "client.tab.goto", { index = 9 })
+rex.bind("ctrl+2", "pane.send_key", { key = "ctrl+space" })
+rex.bind("ctrl+3", "pane.send_key", { key = "esc" })
+rex.bind("ctrl+4", "pane.send_key", { key = "ctrl+\\" })
+rex.bind("ctrl+5", "pane.send_key", { key = "ctrl+]" })
+rex.bind("ctrl+6", "pane.send_key", { key = "ctrl+shift+6" })
+rex.bind("ctrl+7", "pane.send_key", { key = "ctrl+shift+-" })
+rex.bind("ctrl+8", "pane.send_key", { key = "backspace" })
+rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
+
+-- toggle the sidebar
+rex.bind("ctrl+a>b", "client.sidebar.toggle")
