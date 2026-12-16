@@ -1279,7 +1279,7 @@
 		<key>recorderAutomaticZoom</key>
 		<true/>
 		<key>recorderCountdown</key>
-		<integer>3</integer>
+		<integer>0</integer>
 		<key>recorderEditorPresets</key>
 		<data>
 		</data>
@@ -1418,11 +1418,11 @@
 		<key>screenshotSaveSubfolder</key>
 		<string></string>
 		<key>screenshotScrollingAutoScroll</key>
-		<false/>
+		<true/>
 		<key>screenshotScrollingShortcut</key>
-		<string>control+option+shift+command:21</string>
+		<string>shift+command:20</string>
 		<key>screenshotScrollingShortcutEnabled</key>
-		<false/>
+		<true/>
 		<key>screenshotScrollingShowCaptureMenuOnShortcut</key>
 		<true/>
 		<key>screenshotSharingEnabled</key>
@@ -1452,7 +1452,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"size":0.3,"rotation":0,"kind":"none","text":"","opacity":0.4,"anchor":"bottomTrailing","color":"white"}</string>
+		<string>{"opacity":0.4,"size":0.3,"rotation":0,"kind":"none","color":"white","anchor":"bottomTrailing","text":""}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1590,6 +1590,7 @@
 		<key>systemShortcutTakeOverKeys</key>
 		<array>
 			<string>recorderShortcut</string>
+			<string>screenshotScrollingShortcut</string>
 			<string>screenshotShortcut</string>
 		</array>
 		<key>temperatureUnit</key>
