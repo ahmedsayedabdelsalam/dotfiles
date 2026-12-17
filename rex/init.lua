@@ -58,6 +58,7 @@ rex.bind("ctrl+a>/", "pane.go_to")
 rex.bind("ctrl+a>shift+o", "pane.go_to")                        -- Rex built-in picker (sesh: ctrl+a o)
 rex.bind("ctrl+a>ctrl+o", "pane.go_to_directory")               -- tuios: open a project
 rex.bind("ctrl+a>shift+p", "client.palette.toggle")
+rex.bind("cmd+p", "client.palette.toggle")                      -- palette without shift
 
 -- tabs (tmux windows) and sessions
 for i = 1, 9 do
@@ -103,6 +104,7 @@ rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
 
 -- toggle the sidebar
 rex.bind("ctrl+a>b", "client.sidebar.toggle")
+rex.bind("cmd+s", "client.sidebar.toggle")
 
 ------------------------------------------------------------------
 -- URL picker (omerxx/devert rex-fzf-url submodule): ctrl+a then u
