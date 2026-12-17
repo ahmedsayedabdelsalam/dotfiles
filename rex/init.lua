@@ -224,29 +224,3 @@ rex.action{
   end,
 }
 rex.bind("ctrl+a>o", "sesh_picker")
-
-------------------------------------------------------------------
--- sesh last (back to the previous session): ctrl+a then l
-------------------------------------------------------------------
-rex.action{
-  name = "sesh_last",
-  title = "Sesh Last Session",
-  category = "Sessions",
-  run = function(ctx)
-    local home = os.getenv("HOME")
-    local rex_dir = home .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
-    local r = rex.exec({ "/opt/homebrew/bin/sesh", "last" }, {
-      env = {
-        HOME = home,
-        PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" .. rex_dir,
-        REX_BLOCK = ctx.block_id or "rex",
-        SESH_REX_CLIENT = ctx.client_id or "",
-      },
-      timeout = 10,
-    })
-    if r == nil or not r.ok then
-      error(r and r.stderr or "sesh last failed", 0)
-    end
-  end,
-}
-rex.bind("ctrl+a>l", "sesh_last")
