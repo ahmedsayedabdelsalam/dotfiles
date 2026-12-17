@@ -18,6 +18,9 @@ if test ! $(which brew); then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
+# Fetch git submodules (e.g. rex/plugins/rex-fzf-url)
+git -C $HOME/.dotfiles submodule update --init --recursive
+
 # Removes .zshrc from $HOME (if it exists) and symlinks the .zshrc file from the .dotfiles
 rm -rf $HOME/.zshrc
 ln -sw $HOME/.dotfiles/.zshrc $HOME/.zshrc

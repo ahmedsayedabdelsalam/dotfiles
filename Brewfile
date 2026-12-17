@@ -100,6 +100,7 @@ cask 'ngrok'
 cask 'notion'
 cask 'postman'
 cask 'raycast'
+cask 'rex-app' # terminal multiplexer (config in rex/)
 cask 'slack'
 cask 'sourcetree'
 cask 'superwhisper'
