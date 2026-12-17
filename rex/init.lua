@@ -55,7 +55,7 @@ rex.bind("ctrl+a>down", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>f", "pane.new_floating")                       -- tmux floax
 rex.bind("ctrl+a>[", "pane.copy_mode.enter")
 rex.bind("ctrl+a>/", "pane.go_to")
-rex.bind("ctrl+a>shift+o", "pane.go_to")                        -- tmux: sesh picker
+rex.bind("ctrl+a>shift+o", "pane.go_to")                        -- Rex built-in picker (sesh: ctrl+a o)
 rex.bind("ctrl+a>ctrl+o", "pane.go_to_directory")               -- tuios: open a project
 rex.bind("ctrl+a>shift+p", "client.palette.toggle")
 
@@ -197,3 +197,56 @@ fi
   end,
 }
 rex.bind("ctrl+a>m", "float_minimize_restore")
+
+------------------------------------------------------------------
+-- sesh picker in a floating popup: ctrl+a then o
+------------------------------------------------------------------
+rex.action{
+  name = "sesh_picker",
+  title = "Sesh session picker",
+  run = function(ctx)
+    local window = float_window(ctx)
+    return assert(rex.session.new_layer{
+      session_id = ctx.session_id,
+      window_id = window.window_id,
+      bounds = { 0.1, 0.1, 0.8, 0.7 },
+      focus = true,
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        label = "sesh",
+        options = {
+          -- SESH_REX_CLIENT: lets sesh switch the Rex app that pressed the key (per sesh docs)
+          command = { "/usr/bin/env", "SESH_REX_CLIENT=" .. (ctx.client_id or ""), "/bin/zsh", "-lc", "sesh picker -i" },
+          exit = { on_completion = true },
+        },
+      },
+    })
+  end,
+}
+rex.bind("ctrl+a>o", "sesh_picker")
+
+------------------------------------------------------------------
+-- sesh last (back to the previous session): ctrl+a then l
+------------------------------------------------------------------
+rex.action{
+  name = "sesh_last",
+  title = "Sesh Last Session",
+  category = "Sessions",
+  run = function(ctx)
+    local home = os.getenv("HOME")
+    local rex_dir = home .. "/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+    local r = rex.exec({ "/opt/homebrew/bin/sesh", "last" }, {
+      env = {
+        HOME = home,
+        PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" .. rex_dir,
+        REX_BLOCK = ctx.block_id or "rex",
+        SESH_REX_CLIENT = ctx.client_id or "",
+      },
+      timeout = 10,
+    })
+    if r == nil or not r.ok then
+      error(r and r.stderr or "sesh last failed", 0)
+    end
+  end,
+}
+rex.bind("ctrl+a>l", "sesh_last")
