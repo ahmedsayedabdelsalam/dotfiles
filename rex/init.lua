@@ -43,7 +43,6 @@ rex.bind("ctrl+a>\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+a>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>z", "pane.zoom")
-rex.bind("ctrl+a>m", "pane.zoom")
 rex.bind("ctrl+a>=", "pane.balance")
 rex.bind("ctrl+a>n", "pane.focus_next")
 rex.bind("ctrl+a>p", "pane.focus_previous")
@@ -104,3 +103,97 @@ rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
 
 -- toggle the sidebar
 rex.bind("ctrl+a>b", "client.sidebar.toggle")
+
+------------------------------------------------------------------
+-- URL picker (omerxx/devert rex-fzf-url submodule): ctrl+a then u
+------------------------------------------------------------------
+require("plugins.rex-fzf-url").setup({ key = "ctrl+a>u" })
+
+------------------------------------------------------------------
+-- Floating pane minimize / restore: ctrl+a then m
+------------------------------------------------------------------
+local function float_window(ctx)
+  local view = assert(rex.session.view{ session_id = ctx.session_id })
+  for _, window in ipairs(view.windows or {}) do
+    if not ctx.block_id and window.window_id == view.active_window_id then return window end
+    for _, layer in ipairs(window.layers or {}) do
+      for _, block in ipairs(layer.blocks or {}) do
+        if block.block_id == ctx.block_id then return window end
+      end
+    end
+  end
+  error("The source pane is no longer in a tab")
+end
+
+rex.action{
+  name = "float_restore",
+  title = "Restore Floating Pane",
+  args = { layer_id = "string" },
+  run = function(ctx, args)
+    return assert(rex.call("session.set_layer_state", {
+      session_id = ctx.session_id, layer_id = args.layer_id, state = "normal", focus = true,
+    }))
+  end,
+}
+
+rex.action{
+  name = "float_minimize_restore",
+  title = "Minimize or Restore Floating Pane",
+  run = function(ctx)
+    local window = float_window(ctx)
+    local focused = ctx.block_id or window.focused_block_id
+    local hidden = {}
+    for _, layer in ipairs(window.layers or {}) do
+      if layer.kind == "floating" then
+        if layer.state == "minimized" then
+          hidden[#hidden + 1] = layer
+        else
+          for _, block in ipairs(layer.blocks or {}) do
+            if block.block_id == focused then
+              return assert(rex.call("session.set_layer_state", {
+                session_id = ctx.session_id, layer_id = layer.layer_id, state = "minimized",
+              }))
+            end
+          end
+        end
+      end
+    end
+    if #hidden == 0 then return end
+    if #hidden == 1 then
+      return assert(rex.invoke("float_restore", { layer_id = hidden[1].layer_id }))
+    end
+    local rows = {}
+    for index, layer in ipairs(hidden) do
+      local labels = {}
+      for _, block in ipairs(layer.blocks or {}) do
+        labels[#labels + 1] = (block.label or block.block_id):gsub("[%c]", " ")
+      end
+      rows[#rows + 1] = layer.layer_id .. "\t" .. index .. ": " .. table.concat(labels, " | ")
+    end
+    return assert(rex.session.new_layer{
+      session_id = ctx.session_id,
+      window_id = window.window_id,
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      focus = true,
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        label = "Restore minimized pane",
+        options = {
+          exit = { on_completion = true },
+          command = { "/bin/bash", "-c", [=[
+set -e
+if selected=$(printf '%s\n' "$2" | FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE=/dev/null \
+  fzf --no-multi --delimiter=$'\t' --with-nth=2.. --layout=reverse \
+    --prompt='Restore pane > ' --header='Enter: restore | Esc: cancel'); then
+  rex do -s "$1" float_restore layer_id="${selected%%$'\t'*}"
+else
+  status=$?
+  if [ "$status" -ne 1 ] && [ "$status" -ne 130 ]; then exit "$status"; fi
+fi
+]=], "rex-restore", ctx.session_id, table.concat(rows, "\n") },
+        },
+      },
+    })
+  end,
+}
+rex.bind("ctrl+a>m", "float_minimize_restore")

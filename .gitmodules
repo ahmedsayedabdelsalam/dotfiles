@@ -17,3 +17,6 @@
 [submodule "lazygit/themes/catppuccin"]
 	path = lazygit/themes/catppuccin
 	url = https://github.com/catppuccin/lazygit
+[submodule "rex/plugins/rex-fzf-url"]
+	path = rex/plugins/rex-fzf-url
+	url = https://github.com/devert/rex-fzf-url.git
