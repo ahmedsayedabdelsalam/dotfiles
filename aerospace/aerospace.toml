@@ -273,6 +273,9 @@ on-mode-changed = []
 [[on-window-detected]]
     if.app-id = 'com.toggl.daneel'
     run = 'layout floating'
+[[on-window-detected]] # 1Password prompts (Touch ID approvals) float on the current workspace
+    if.app-id = 'com.1password.1password'
+    run = 'layout floating'
 [[on-window-detected]] # (default) make me last
     # no filter = applies to any app not matched above
     run = ["layout floating", "move-node-to-workspace 1"]
