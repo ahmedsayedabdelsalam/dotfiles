@@ -200,6 +200,23 @@ fi
 }
 rex.bind("ctrl+a>m", "float_minimize_restore")
 
+-- Convert the focused split pane into a floating pane: ctrl+a then shift+f.
+-- Restore/minimize it afterwards with ctrl+a then m.
+rex.action{
+  name = "float_pane",
+  title = "Float Focused Pane",
+  run = function(ctx)
+    local window = float_window(ctx)
+    local block_id = ctx.block_id or window.focused_block_id
+    return assert(rex.call("session.float_block", {
+      session_id = ctx.session_id,
+      block_id = block_id,
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+    }))
+  end,
+}
+rex.bind("ctrl+a>shift+f", "float_pane")
+
 ------------------------------------------------------------------
 -- sesh picker in a floating popup: ctrl+a then o
 ------------------------------------------------------------------
