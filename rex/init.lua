@@ -200,14 +200,36 @@ fi
 }
 rex.bind("ctrl+a>m", "float_minimize_restore")
 
--- Convert the focused split pane into a floating pane: ctrl+a then shift+f.
--- Restore/minimize it afterwards with ctrl+a then m.
+-- Toggle the focused pane between split and floating: ctrl+a then shift+f.
+-- Split -> floating (80% centered); floating -> back into the split layout,
+-- placed to the right of the first tiled pane. Minimize/restore: ctrl+a then m.
 rex.action{
   name = "float_pane",
-  title = "Float Focused Pane",
+  title = "Toggle Float / Split Pane",
   run = function(ctx)
     local window = float_window(ctx)
     local block_id = ctx.block_id or window.focused_block_id
+    local anchor
+    local floating = false
+    for _, layer in ipairs(window.layers or {}) do
+      for _, block in ipairs(layer.blocks or {}) do
+        if layer.kind == "floating" then
+          if block.block_id == block_id then floating = true end
+        elseif not anchor then
+          anchor = block.block_id
+        end
+      end
+    end
+    if floating then
+      if not anchor then error("No split pane to dock next to") end
+      return assert(rex.call("session.move_block", {
+        session_id = ctx.session_id,
+        block_id = block_id,
+        anchor_block_id = anchor,
+        direction = "horizontal",
+        side = "after",
+      }))
+    end
     return assert(rex.call("session.float_block", {
       session_id = ctx.session_id,
       block_id = block_id,
