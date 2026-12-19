@@ -556,3 +556,14 @@ unset old_name new_name
 #################################################################################
 #################################################################################
 #################################################################################
+
+# mdv <file.md>: open a markdown file in nvim (render-markdown) in a Rex split to the right
+mdv() {
+  [[ -f "$1" ]] || { echo "usage: mdv <file.md>" >&2; return 1; }
+  local f="${1:A}"
+  if [[ -n "$REX_BLOCK" ]]; then
+    rex split -- nvim "$f"
+  else
+    nvim "$f"
+  fi
+}
