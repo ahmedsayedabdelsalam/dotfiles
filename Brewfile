@@ -9,12 +9,14 @@ tap 'FelixKratz/formulae' # jankyborders https://github.com/FelixKratz/JankyBord
 
 # Binaries
 brew 'anomalyco/tap/opencode' // opencode
+cask 'antigravity-cli'
 brew 'atuin' # Magical Shell History
 brew 'awscli'
 brew 'bash' # Latest Bash version
 brew 'bat' # better cat
 brew 'borders' # highlight active window for aerospace
 brew 'carapace' # termninal command args completion
+cask 'claude-code'
 brew 'coreutils' # Those that come with macOS are outdated
 brew 'dlvhdr/formulae/diffnav' # A git diff pager based on delta but with a file tree
 brew 'eza' # Better ls
