@@ -167,7 +167,6 @@
   },
   "tui": "fullscreen",
   "theme": "auto",
-  "model": "sonnet",
   "attribution": {
     "commit": "",
     "pr": ""
