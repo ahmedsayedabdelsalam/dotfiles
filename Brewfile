@@ -8,7 +8,7 @@ tap 'spring-io/tap'
 tap 'FelixKratz/formulae' # jankyborders https://github.com/FelixKratz/JankyBorders
 
 # Binaries
-brew 'anomalyco/tap/opencode' // opencode
+brew 'anomalyco/tap/opencode-v2' # opencode
 cask 'antigravity-cli'
 brew 'atuin' # Magical Shell History
 brew 'awscli'
