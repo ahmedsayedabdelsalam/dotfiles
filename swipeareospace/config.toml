@@ -1,0 +1,14 @@
+# SwipeAeroSpace configuration (~/.config/swipeareospace/config.toml)
+# Keys here override GUI UserDefaults and live-reload automatically.
+
+# Horizontal swipe
+threshold = 1.0
+wrap = false
+natural = true
+skip-empty = false
+fingers = "Four"
+multiSwipe = false
+
+# Workspace overview
+overview = false
+overviewFingers = "Four"

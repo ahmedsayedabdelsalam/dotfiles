@@ -103,6 +103,7 @@ cask 'rex-app' # terminal multiplexer (config in rex/)
 cask 'slack'
 cask 'sourcetree'
 cask 'superwhisper'
+cask 'mediosz/tap/swipeaerospace'
 cask 'tableplus'
 cask 'telegram'
 cask 'the-unarchiver'

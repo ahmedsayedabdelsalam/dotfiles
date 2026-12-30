@@ -145,6 +145,10 @@ ln -s $DOTFILES/yazi $HOME/.config/yazi
 rm -rf $HOME/.config/aerospace
 ln -s $DOTFILES/aerospace $HOME/.config/aerospace
 
+# SwipeAeroSpace (note upstream directory spelling: swipeareospace)
+rm -rf $HOME/.config/swipeareospace
+ln -s $DOTFILES/swipeareospace $HOME/.config/swipeareospace
+
 # OmniWM
 # rm -rf $HOME/.config/omniwm
 # ln -s $DOTFILES/omniwm $HOME/.config/omniwm
