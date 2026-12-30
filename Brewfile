@@ -5,7 +5,7 @@ tap 'homebrew/cask-fonts'
 tap 'homebrew/cask-versions'
 tap 'homebrew/bundle'
 tap 'spring-io/tap'
-# tap 'FelixKratz/formulae' # jankyborders https://github.com/FelixKratz/JankyBorders
+tap 'FelixKratz/formulae' # jankyborders https://github.com/FelixKratz/JankyBorders
 
 # Binaries
 brew 'anomalyco/tap/opencode-v2' # opencode
@@ -14,7 +14,7 @@ brew 'atuin' # Magical Shell History
 brew 'awscli'
 brew 'bash' # Latest Bash version
 brew 'bat' # better cat
-# brew 'borders' # highlight active window for aerospace
+brew 'borders' # highlight active window for aerospace
 brew 'carapace' # termninal command args completion
 cask 'claude-code'
 brew 'coreutils' # Those that come with macOS are outdated
@@ -36,7 +36,7 @@ brew 'jesseduffield/lazygit/lazygit'
 brew 'mackup'
 brew 'mas' # Mac App Store manager
 brew 'neovim'
-# brew 'nikitabobko/tap/aerospace'
+brew 'nikitabobko/tap/aerospace'
 brew 'pkg-config' # https://github.com/driesvints/dotfiles/issues/20
 brew 'rg'
 brew 'sesh' # session manager for tmux
@@ -96,7 +96,7 @@ cask 'microsoft-teams'
 cask 'mouse-fix'
 cask 'ngrok'
 cask 'notion'
-cask 'omniwm'
+# cask 'omniwm'
 cask 'postman'
 cask 'raycast'
 cask 'rex-app' # terminal multiplexer (config in rex/)

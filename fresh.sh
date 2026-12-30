@@ -146,8 +146,8 @@ rm -rf $HOME/.config/aerospace
 ln -s $DOTFILES/aerospace $HOME/.config/aerospace
 
 # OmniWM
-rm -rf $HOME/.config/omniwm
-ln -s $DOTFILES/omniwm $HOME/.config/omniwm
+# rm -rf $HOME/.config/omniwm
+# ln -s $DOTFILES/omniwm $HOME/.config/omniwm
 
 # k9s
 rm -rf ~/Library/Application\ Support/k9s/config.yaml
