@@ -247,9 +247,6 @@ on-mode-changed = []
     if.app-id = 'com.microsoft.VSCode'
     run = 'move-node-to-workspace 3'
 [[on-window-detected]]
-    if.app-id = 'app.zen-browser.zen'
-    run = 'move-node-to-workspace 2'
-[[on-window-detected]]
     if.app-id = 'com.brave.Browser'
     run = 'move-node-to-workspace 2'
 [[on-window-detected]]

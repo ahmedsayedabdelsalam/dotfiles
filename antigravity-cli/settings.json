@@ -1,0 +1,6 @@
+{
+  "model": "Gemini Neon (Medium)",
+  "trustedWorkspaces": [
+    "/Users/ahmed/.dotfiles"
+  ]
+}

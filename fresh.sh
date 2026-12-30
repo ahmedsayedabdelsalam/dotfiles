@@ -145,6 +145,10 @@ ln -s $DOTFILES/yazi $HOME/.config/yazi
 rm -rf $HOME/.config/aerospace
 ln -s $DOTFILES/aerospace $HOME/.config/aerospace
 
+# OmniWM
+rm -rf $HOME/.config/omniwm
+ln -s $DOTFILES/omniwm $HOME/.config/omniwm
+
 # k9s
 rm -rf ~/Library/Application\ Support/k9s/config.yaml
 rm -rf ~/Library/Application\ Support/k9s/skins
@@ -194,6 +198,10 @@ ln -s $DOTFILES/tuios $HOME/.config/tuios
 # Rex
 rm -rf $HOME/.config/rex
 ln -s $DOTFILES/rex $HOME/.config/rex
+
+# Antigravity CLI (agy)
+mkdir -p $HOME/.gemini/antigravity-cli
+ln -sf $DOTFILES/antigravity-cli/settings.json $HOME/.gemini/antigravity-cli/settings.json
 
 # Vorssaint (settings.plist is imported from within the app)
 rm -rf $HOME/.config/vorssaint

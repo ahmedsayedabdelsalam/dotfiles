@@ -17,6 +17,7 @@ window-width = 1000
 window-height = 1000
 
 macos-option-as-alt = left
+copy-on-select = clipboard
 
 keybind = alt+left=unbind
 keybind = alt+right=unbind

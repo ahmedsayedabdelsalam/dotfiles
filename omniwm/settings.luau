@@ -32,12 +32,6 @@ local settings: OmniWMSettings = {
             minWidth = 574,
         },
         {
-            bundleId = "app.zen-browser.zen",
-            id = "1CF39647-F30D-4E76-9686-79B551F1B094",
-            minHeight = 495,
-            minWidth = 500,
-        },
-        {
             bundleId = "org.mozilla.firefox",
             id = "005C00D3-F665-47F8-BDAE-D80790E9E46B",
             minHeight = 120,
@@ -62,8 +56,11 @@ local settings: OmniWMSettings = {
             minWidth = 800,
         },
         {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
             bundleId = "com.mitchellh.ghostty",
             id = "7876C9EF-437E-4D4F-9C27-B1B02F4AABCE",
+            layout = "tile",
             minHeight = 48,
             minWidth = 90,
         },
@@ -84,12 +81,68 @@ local settings: OmniWMSettings = {
             assignToWorkspaceForAllWindows = true,
             bundleId = "com.brave.Browser",
             id = "B2222F40-9CA5-4A1E-A0EA-A73FC0CA62DA",
+            layout = "tile",
         },
         {
             assignToWorkspace = "3",
             assignToWorkspaceForAllWindows = true,
             bundleId = "com.superlogical.rex",
             id = "C7D6CB3A-0303-49FE-9EC5-C6EAB07B3D58",
+            layout = "tile",
+        },
+        {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.github.wez.wezterm",
+            id = "3E4A1B2C-5D6E-4F70-8A9B-0C1D2E3F4A5B",
+            layout = "tile",
+        },
+        {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.microsoft.VSCode",
+            id = "4F5B2C3D-6E7F-4A81-9B0C-1D2E3F4A5B6C",
+            layout = "tile",
+        },
+        {
+            bundleId = "com.apple.finder",
+            id = "5A6C3D4E-7F80-4B92-AC1D-2E3F4A5B6C7D",
+            layout = "float",
+        },
+        {
+            bundleId = "com.apple.mail",
+            id = "6B7D4E5F-8091-4CA3-BD2E-3F4A5B6C7D8E",
+            layout = "float",
+        },
+        {
+            bundleId = "com.apple.iCal",
+            id = "7C8E5F60-91A2-4DB4-CE3F-4A5B6C7D8E9F",
+            layout = "float",
+        },
+        {
+            bundleId = "com.apple.Passwords",
+            id = "8D9F6071-A2B3-4EC5-DF40-5B6C7D8E9FA0",
+            layout = "float",
+        },
+        {
+            bundleId = "com.apple.LocalAuthentication.UIAgent",
+            id = "9EA07182-B3C4-4FD6-E051-6C7D8E9FA0B1",
+            layout = "float",
+        },
+        {
+            bundleId = "com.apple.PasswordManagerBrowserExtensionHelper",
+            id = "AFB18293-C4D5-40E7-F162-7D8E9FA0B1C2",
+            layout = "float",
+        },
+        {
+            bundleId = "com.toggl.daneel",
+            id = "B0C293A4-D5E6-41F8-8273-8E9FA0B1C2D3",
+            layout = "float",
+        },
+        {
+            bundleId = "com.1password.1password",
+            id = "C1D3A4B5-E6F7-4209-9384-9FA0B1C2D3E4",
+            layout = "float",
         },
     },
     appTheming = {
@@ -118,13 +171,13 @@ local settings: OmniWMSettings = {
             green = 1,
             red = 0.08458520228437894,
         },
-        enabled = true,
+        enabled = false,
         inactiveWindowDimming = {
             direction = "dark",
-            enabled = false,
-            strength = 0.05,
+            enabled = true,
+            strength = 0.1,
         },
-        width = 5,
+        width = 2,
     },
     clipboard = {
         historyEnabled = false,
@@ -163,19 +216,19 @@ local settings: OmniWMSettings = {
         followsWindowToMonitor = false,
         lockModifier = "off",
         moveCrossesMonitorAtEdge = false,
-        moveMouseToFocusedWindow = false,
+        moveMouseToFocusedWindow = true,
         parkingEdgeMasksEnabled = true,
         raiseOnMouseFocus = false,
     },
     gaps = {
-        fullscreenUsesOuterGaps = false,
+        fullscreenUsesOuterGaps = true,
         outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
+            bottom = 10,
+            left = 10,
+            right = 10,
+            top = 35,
         },
-        size = 16,
+        size = 10,
     },
     general = {
         animationSpeed = 1,
@@ -588,19 +641,19 @@ local settings: OmniWMSettings = {
             id = "moveColumnToWorkspace.8",
         },
         {
-            binding = "Option+Shift+Left Arrow",
+            binding = "Option+Shift+H",
             id = "move.left",
         },
         {
-            binding = "Option+Shift+Down Arrow",
+            binding = "Option+Shift+J",
             id = "move.down",
         },
         {
-            binding = "Option+Shift+Up Arrow",
+            binding = "Option+Shift+K",
             id = "move.up",
         },
         {
-            binding = "Option+Shift+Right Arrow",
+            binding = "Option+Shift+L",
             id = "move.right",
         },
         {
@@ -1236,7 +1289,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Unassigned",
             id = "toggleWorkspaceLayout",
         },
         {
@@ -1263,7 +1316,15 @@ local settings: OmniWMSettings = {
     monitorBarOverrides = {},
     monitorBorderOverrides = {},
     monitorDwindleOverrides = {},
-    monitorGapOverrides = {},
+    monitorGapOverrides = {
+        {
+            id = "8A2E9C4B-1D6F-4B7A-9E3C-5F0B2A8D4E10",
+            monitorDisplayId = 1,
+            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
+            monitorName = "Built-in Retina Display",
+            outerGapTop = 43,
+        },
+    },
     monitorNiriOverrides = {},
     monitorOrientationOverrides = {},
     mouseWarp = {
@@ -1406,7 +1467,7 @@ local settings: OmniWMSettings = {
         hoverPreviewsEnabled = true,
         iconOverrides = {},
         notchActiveZoneWidth = 180,
-        notchMode = "moveBelowMenuBar",
+        notchMode = "fillLeftOfNotch",
         notificationBadgeRefreshIntervalSeconds = 5,
         notificationBadges = "off",
         position = "overlappingMenuBar",
