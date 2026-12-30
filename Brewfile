@@ -49,6 +49,7 @@ brew 'thefuck'
 brew 'tlrc' # tldr (better man)
 brew 'tmux'
 brew 'tuios' # Terminal UI OS (terminal multiplexer)
+brew 'vnstat' # Network traffic monitor
 brew 'wget'
 brew 'worktrunk'
 brew 'yazi'

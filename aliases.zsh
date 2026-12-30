@@ -567,3 +567,9 @@ mdv() {
     nvim "$f"
   fi
 }
+
+# Network usage (vnstat on Wi-Fi en0)
+alias net='vnstat -i en0'
+alias netd='vnstat -i en0 -d'
+alias netm='vnstat -i en0 -m'
+alias netl='vnstat -i en0 -l'
