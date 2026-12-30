@@ -1501,7 +1501,7 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "2",
-            displayName = "Browser",
+            displayName = "🌐",
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
@@ -1510,8 +1510,9 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "3",
-            displayName = "Terminal",
+            displayName = "💻",
         },
+        --[[
         {
             id = "248AA883-2261-4D45-943C-79C0E46A232B",
             layoutType = "default",
@@ -1562,6 +1563,7 @@ local settings: OmniWMSettings = {
             },
             name = "9",
         },
+        ]]
     },
 }
 return settings
