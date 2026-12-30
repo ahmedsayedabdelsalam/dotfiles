@@ -274,5 +274,5 @@ on-mode-changed = []
     if.app-id = 'com.1password.1password'
     run = 'layout floating'
 [[on-window-detected]] # (default) make me last
-    # no filter = applies to any app not matched above
+    if = 'true'
     run = ["layout floating", "move-node-to-workspace 1"]
