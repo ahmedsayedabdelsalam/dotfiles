@@ -188,7 +188,7 @@ local settings: OmniWMSettings = {
     },
     commandPalette = {
         disabledModes = {},
-        openExpanded = false,
+        openExpanded = true,
         searchedModes = {
             "windows",
             "applications",
@@ -267,19 +267,20 @@ local settings: OmniWMSettings = {
         trackpadScrollStyle = "snap",
         windowGestureSensitivity = 1,
         windowMoveEnabled = false,
-        windowMoveFingerCount = 4,
+        windowMoveFingerCount = 3,
         windowMoveSensitivity = 2,
         windowResizeEnabled = false,
         windowResizeFingerCount = 3,
         workspaceSwipeAxis = "horizontal",
-        workspaceSwipeEdgeBehavior = "cycle",
+        workspaceSwipeEdgeBehavior = "none",
         workspaceSwipeEnabled = true,
         workspaceSwipeFingerCount = 4,
-        workspaceSwipeSensitivity = 1,
+        workspaceSwipeSensitivity = 3,
     },
     hiddenBar = {
         enabled = true,
-        hiddenBundleIDs = {},
+        hiddenBundleIDs = {
+        },
         nativeMenuBundleIDs = {},
         rehideIntervalSeconds = 5,
     },
