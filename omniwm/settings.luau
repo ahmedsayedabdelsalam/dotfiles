@@ -902,7 +902,7 @@ local settings: OmniWMSettings = {
             id = "cycleWindowSecondarySpanBackward",
         },
         {
-            binding = "Option+Shift+F",
+            binding = "Unassigned",
             id = "toggleContainerFullPrimarySpan",
         },
         {
@@ -1246,7 +1246,7 @@ local settings: OmniWMSettings = {
             id = "rescueOffscreenWindows",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Shift+F",
             id = "toggleFocusedWindowFloating",
         },
         {
