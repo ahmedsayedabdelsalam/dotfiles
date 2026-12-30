@@ -232,7 +232,7 @@ local settings: OmniWMSettings = {
     },
     general = {
         animationSpeed = 1,
-        animationsEnabled = true,
+        animationsEnabled = false,
         defaultLayoutType = "dwindle",
         externalClaimsEnabled = false,
         focusBorderFadeIn = false,
@@ -1457,7 +1457,7 @@ local settings: OmniWMSettings = {
         backgroundOpacity = 0.1,
         deduplicateAppIcons = false,
         edgeReveal = true,
-        enabled = true,
+        enabled = false,
         excludedBundleIDs = {},
         fullWidth = false,
         fullWidthIgnoresDock = false,
